@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Sent!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <div class="card success-card">
+
+            <div class="success-icon">✅</div>
+            <h1>Email Sent Successfully!</h1>
+            <p class="subtitle">Your internship application was sent to:</p>
+            <p class="receiver-email">{{ receiver }}</p>
+
+            <a href="/" class="btn">Send Another Email 📧</a>
+
+        </div>
+    </div>
+
+</body>
+</html>
