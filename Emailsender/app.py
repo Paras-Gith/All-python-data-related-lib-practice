@@ -20,10 +20,16 @@ def send_email():
     receiver_email = request.form["receiver"]
     subject = request.form["subject"]
     body = request.form["body"]
+    cc_raw = request.form.get("cc", "")
+    bcc_raw = request.form.get("bcc", "")
     resume = request.files["resume"]
 
     sender_email = os.getenv("SENDER_EMAIL", "")
     password = os.getenv("PASSWORD", "")
+
+    receiver_list = [x.strip() for x in receiver_email.split(",") if x.strip()]
+    cc_list       = [x.strip() for x in cc_raw.split(",")       if x.strip()]
+    bcc_list      = [x.strip() for x in bcc_raw.split(",")      if x.strip()]
 
     message = MIMEMultipart()
     message["From"] = sender_email
@@ -40,6 +46,8 @@ def send_email():
         f"attachment; filename={resume.filename}",
     )
     message.attach(part)
+
+    all_recipients = receiver_list + cc_list + bcc_list
 
     # send email
     try:
